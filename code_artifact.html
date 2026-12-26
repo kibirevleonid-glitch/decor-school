@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Авторская школа декоративных покрытий — Екатеринбург</title>
+  <meta name="description" content="Практическое обучение декоративным покрытиям в Екатеринбурге. Мини-группы 2–4 человека. Курсы: Декоратор с 0, Мастер-декоратор, Декоратор PRO, Подготовка стен." />
+
+  <!-- Google Fonts: Montserrat & Caveat (Cyrillic supported) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandPurple: '#613EB2',
+            brandPurpleDark: '#4E2F94',
+            brandOrange: '#E98349',
+            brandOrangeDark: '#D46D34',
+            brandInk: '#231F20',
+            brandSoft: '#F7F5FB',
+            brandSpark: '#F5A623',
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'system-ui', '-apple-system', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+          },
+          boxShadow: {
+            editorial: '0 20px 60px -15px rgba(35, 31, 32, 0.14)',
+            card: '0 10px 28px -10px rgba(97, 62, 178, 0.18)',
+            tag: '0 16px 32px -8px rgba(35, 31, 32, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: #231F20;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    /* Bold geometric collage backdrop on desktop matching reference */
+    .outer-backdrop {
+      position: relative;
+      background-color: #F4F2F8;
+      overflow-x: hidden;
+    }
+
+    .outer-backdrop::before {
+      content: '';
+      position: fixed;
+      top: -120px;
+      left: -180px;
+      width: 52vw;
+      height: 110vh;
+      background: linear-gradient(135deg, #613EB2 0%, #613EB2 62%, transparent 62%);
+      transform: rotate(-14deg);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    .outer-backdrop::after {
+      content: '';
+      position: fixed;
+      bottom: -140px;
+      right: -180px;
+      width: 54vw;
+      height: 105vh;
+      background: linear-gradient(315deg, #E98349 0%, #E98349 58%, transparent 58%);
+      transform: rotate(-14deg);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.95;
+    }
+
+    @media (max-width: 1024px) {
+      .outer-backdrop::before,
+      .outer-backdrop::after {
+        display: none;
+      }
+      .outer-backdrop {
+        background-color: #FFFFFF;
+      }
+    }
+
+    /* Subtle plaster texture visual swatches for hero frame */
+    .plaster-swatch-1 {
+      background:
+        radial-gradient(circle at 22% 28%, rgba(255,255,255,0.45) 0%, transparent 45%),
+        radial-gradient(circle at 75% 65%, rgba(97,62,178,0.22) 0%, transparent 55%),
+        linear-gradient(135deg, #ECE7DF 0%, #D9CFC2 48%, #C9BDB0 100%);
+    }
+
+    .plaster-swatch-2 {
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,0.3) 0%, transparent 48%),
+        linear-gradient(160deg, #E98349 0%, #C86935 55%, #9B4C25 100%);
+    }
+
+    .plaster-swatch-3 {
+      background:
+        radial-gradient(circle at 68% 30%, rgba(255,255,255,0.18) 0%, transparent 42%),
+        linear-gradient(145deg, #3A353C 0%, #231F20 100%);
+    }
+
+    /* SALE diagonal ribbon strips */
+    .sale-band {
+      overflow: hidden;
+      position: relative;
+      background-color: #FFFFFF;
+    }
+
+    .sale-ticker {
+      display: flex;
+      white-space: nowrap;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    /* Dashed editorial bullet list inside course paper sheets */
+    .editorial-list li {
+      position: relative;
+      padding-left: 1.15rem;
+    }
+    .editorial-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 700;
+      color: #613EB2;
+    }
+    .card-orange .editorial-list li::before {
+      color: #E98349;
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sharp tactile button press */
+    .btn-sharp {
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-sharp:hover {
+      transform: translateY(-1px);
+    }
+    .btn-sharp:active {
+      transform: translateY(0);
+    }
+
+    /* Modal animation */
+    .modal-backdrop {
+      transition: opacity 0.22s ease;
+    }
+    .modal-panel {
+      transition: transform 0.24s ease, opacity 0.24s ease;
+    }
+  </style>
+</head>
+<body class="outer-backdrop antialiased">
+
+  <!-- Main centered editorial sheet (full width on mobile, max-w-980px on desktop) -->
+  <div class="relative z-10 max-w-[980px] mx-auto bg-white lg:my-8 shadow-editorial overflow-hidden">
+
+    <!-- ==================== 1. HERO BLOCK ==================== -->
+    <header class="relative bg-brandPurple text-white px-6 pt-8 pb-16 sm:px-10 md:px-14 md:pt-12 md:pb-20 overflow-hidden">
+      <!-- Subtle geometric accents inside hero -->
+      <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-white/5 pointer-events-none"></div>
+      <div class="absolute bottom-6 -left-10 w-32 h-32 rotate-45 bg-brandOrange/20 pointer-events-none"></div>
+
+      <!-- Compact top bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8 md:mb-10">
+        <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 text-white text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-brandOrange animate-pulse"></span>
+          Екатеринбург • Набор открыт
+        </span>
+        <a href="#courses" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-white/90 hover:text-brandOrange transition-colors underline underline-offset-4">
+          Программа и цены
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
+        <!-- Hero Text Column -->
+        <div class="md:col-span-7 relative z-10">
+          <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-black uppercase leading-[1.08] tracking-tight mb-5">
+            Авторская школа
+            <span class="block text-white mt-1">декоративных покрытий</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-white/90 font-medium leading-relaxed mb-7 max-w-xl">
+            Освой профессию декоратора или расширь свои навыки и научись создавать красивые современные покрытия на практике.
+          </p>
+
+          <!-- Hero CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+            <a href="#courses"
+               class="btn-sharp inline-flex items-center justify-center bg-brandOrange hover:bg-brandOrangeDark text-white font-extrabold uppercase tracking-wider text-sm px-6 py-4 rounded-[4px] shadow-md text-center">
+              Выбрать программу
+            </a>
+            <button type="button"
+                    data-open-modal="Общая заявка на обучение"
+                    class="btn-sharp inline-flex items-center justify-center border-2 border-white/85 hover:bg-white hover:text-brandPurple text-white font-extrabold uppercase tracking-wider text-sm px-6 py-4 rounded-[4px] text-center">
+              Записаться на обучение
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Visual Collage Frame (arch/rounded-top like reference portrait) -->
+        <div class="md:col-span-5 flex justify-center md:justify-end">
+          <div class="relative w-full max-w-[300px] sm:max-w-[330px] aspect-[4/4.7] rounded-t-[160px] rounded-b-[12px] bg-white p-2.5 shadow-2xl">
+            <!-- Inner decorative plaster textures collage -->
+            <div class="relative w-full h-full rounded-t-[150px] rounded-b-[8px] overflow-hidden plaster-swatch-1">
+              <!-- Overlapping material swatches -->
+              <div class="absolute inset-x-0 bottom-0 h-3/5 plaster-swatch-2 -skew-y-6 origin-bottom-left opacity-95"></div>
+              <div class="absolute right-[-18%] bottom-[-8%] w-3/4 h-2/5 plaster-swatch-3 rotate-12 opacity-90 rounded-sm"></div>
+
+              <!-- Delicate architectural spatula/trowel SVG illustration -->
+              <svg class="absolute inset-0 w-full h-full" viewBox="0 0 280 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Flowing plaster relief lines -->
+                <path d="M-10 120 C60 95, 110 140, 175 110 C225 88, 255 105, 295 85" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
+                <path d="M-15 155 C55 130, 125 180, 195 142 C240 118, 260 135, 300 120" stroke="rgba(97,62,178,0.28)" stroke-width="1.5" />
+                <path d="M-10 195 C65 170, 130 225, 210 185" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+                <!-- Stylized Venetian trowel silhouette -->
+                <g transform="translate(86, 98) rotate(-18)">
+                  <polygon points="10,12 96,12 88,132 18,132" fill="rgba(255,255,255,0.92)" stroke="#231F20" stroke-width="2.5" />
+                  <rect x="44" y="-4" width="18" height="22" rx="3" fill="#613EB2" stroke="#231F20" stroke-width="2" />
+                  <rect x="38" y="-34" width="30" height="32" rx="8" fill="#E98349" stroke="#231F20" stroke-width="2.5" />
+                  <line x1="25" y1="34" x2="82" y2="34" stroke="#E98349" stroke-width="2" opacity="0.6"/>
+                  <line x1="28" y1="54" x2="78" y2="54" stroke="#613EB2" stroke-width="1.5" opacity="0.4"/>
+                </g>
+              </svg>
+
+              <!-- Subtle label pill inside frame -->
+              <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/85 backdrop-blur-md text-brandInk text-[11px] font-bold px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-sm border border-white">
+                Фактуры • Микроцемент • Рельеф
+              </div>
+            </div>
+
+            <!-- Playful 8-point starburst accent -->
+            <svg class="absolute -top-3 -right-3 w-11 h-11 text-brandSpark drop-shadow" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <path d="M32 2l6 18 18-6-11 15 17 9-19 2 4 19-15-12-15 12 4-19-19-2 17-9-11-15 18 6z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom floating circular scroll-down button with double chevron -->
+      <a href="#about"
+         aria-label="Листать вниз к информации о мастере"
+         class="absolute left-1/2 -translate-x-1/2 -bottom-7 w-14 h-14 rounded-full bg-white text-brandPurple shadow-lg border-4 border-brandSoft flex items-center justify-center hover:scale-105 transition-transform">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="7 7 12 12 17 7"></polyline>
+          <polyline points="7 13 12 18 17 13"></polyline>
+        </svg>
+      </a>
+    </header>
+
+    <!-- ==================== 2. STATS & ABOUT MASTER ==================== -->
+    <section id="about" class="bg-white px-6 pt-16 pb-14 sm:px-10 md:px-14">
+      <!-- Pill Badges Grid (matching reference ">3 лет", "100 баллов" style) -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 mb-14 reveal">
+        <div class="flex flex-col items-center text-center p-3">
+          <span class="bg-brandPurple text-white font-extrabold text-sm sm:text-base px-4 py-1.5 rounded-full shadow-sm mb-2">
+            2–4 человека
+          </span>
+          <span class="text-xs sm:text-sm font-semibold text-brandInk/80">мини-группы</span>
+        </div>
+
+        <div class="flex flex-col items-center text-center p-3">
+          <span class="bg-brandPurple text-white font-extrabold text-sm sm:text-base px-4 py-1.5 rounded-full shadow-sm mb-2">
+            9 мест
+          </span>
+          <span class="text-xs sm:text-sm font-semibold text-brandInk/80">в первых 3 группах</span>
+        </div>
+
+        <div class="flex flex-col items-center text-center p-3">
+          <span class="bg-brandOrange text-white font-extrabold text-sm sm:text-base px-4 py-1.5 rounded-full shadow-sm mb-2">
+            −10%
+          </span>
+          <span class="text-xs sm:text-sm font-semibold text-brandInk/80">скидка на материалы</span>
+        </div>
+
+        <div class="flex flex-col items-center text-center p-3">
+          <span class="bg-brandPurple text-white font-extrabold text-sm sm:text-base px-4 py-1.5 rounded-full shadow-sm mb-2">
+            Екатеринбург
+          </span>
+          <span class="text-xs sm:text-sm font-semibold text-brandInk/80">очная практика</span>
+        </div>
+      </div>
+
+      <!-- About Master Block with Handwritten Caveat Annotation & Arrow -->
+      <div class="relative max-w-3xl mx-auto reveal">
+        <div class="flex items-center gap-2 mb-3 pl-2">
+          <span class="font-hand text-3xl sm:text-4xl font-bold text-brandOrange leading-none">
+            О мастере
+          </span>
+          <!-- Curved hand-drawn SVG arrow pointing toward text -->
+          <svg class="w-12 h-8 text-brandOrange translate-y-1" viewBox="0 0 60 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 22 C18 6, 36 6, 52 24" />
+            <path d="M44 26 L53 25 L50 15" />
+          </svg>
+        </div>
+
+        <div class="bg-brandSoft border-2 border-brandPurple/15 rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-brandPurple/5 rounded-bl-full pointer-events-none"></div>
+          <p class="text-base sm:text-lg font-semibold text-brandInk leading-relaxed mb-4">
+            Я — мастер-практик, работаю с декоративной штукатуркой, фактурными покрытиями и микроцементом. На обучении поделюсь своим опытом, покажу рабочие техники и помогу разобраться в материалах и инструментах.
+          </p>
+          <p class="text-sm sm:text-base font-medium text-brandInk/80 leading-relaxed pl-4 border-l-4 border-brandOrange">
+            Это первые тестовые группы: хочу не просто провести обучение, а создать сильную авторскую программу на основе практики и обратной связи учеников.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MID-PAGE ACTION BANNER ==================== -->
+    <section class="relative bg-brandPurple text-white px-6 py-12 sm:px-10 md:px-14 overflow-hidden reveal">
+      <!-- Angular orange lightning/slash accent on left -->
+      <svg class="hidden sm:block absolute left-0 top-0 h-full w-32 text-brandOrange pointer-events-none" viewBox="0 0 120 260" fill="currentColor" aria-hidden="true">
+        <polygon points="0,0 58,0 24,115 72,115 10,260 28,150 -8,150" opacity="0.95"/>
+      </svg>
+
+      <!-- Subtle trowel silhouette on right -->
+      <svg class="hidden sm:block absolute right-4 bottom-0 w-28 h-28 text-white/15 pointer-events-none" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+        <path d="M52 10h16v28H52z"/>
+        <path d="M38 38h44l-8 72H46z"/>
+      </svg>
+
+      <div class="relative z-10 max-w-2xl mx-auto text-center">
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight leading-snug mb-7">
+          Попробуй себя в декоративных покрытиях
+        </h2>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+          <button type="button"
+                  data-open-modal="Общая заявка на обучение"
+                  class="btn-sharp bg-brandOrange hover:bg-brandOrangeDark text-white font-extrabold uppercase tracking-wider text-sm px-8 py-4 rounded-[4px] shadow-md">
+            Записаться на обучение
+          </button>
+          <a href="#courses"
+             class="btn-sharp border-2 border-white hover:bg-white hover:text-brandPurple text-white font-extrabold uppercase tracking-wider text-sm px-8 py-4 rounded-[4px]">
+            Смотреть программу
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FORMAT & BENEFITS ==================== -->
+    <section id="format" class="bg-white px-6 py-16 sm:px-10 md:px-14">
+      <!-- Boxed Editorial Title matching reference -->
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight">
+          <span class="inline-block bg-brandPurple text-white px-4 py-1.5 mb-1">Формат</span>
+          <span class="block text-brandInk">обучения</span>
+        </h2>
+      </div>
+
+      <!-- 2-column grid of 6 format items -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 max-w-4xl mx-auto reveal">
+        <!-- Item 1 -->
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-12 h-12 rounded-[6px] bg-brandOrange text-white flex items-center justify-center shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-brandInk text-base mb-1">Мини-группы по 2–4 человека</h3>
+            <p class="text-sm text-brandInk/75 leading-relaxed">Много практики и индивидуальное внимание каждому участнику.</p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-12 h-12 rounded-[6px] bg-brandPurple text-white flex items-center justify-center shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+              <path d="M2 2l7.586 7.586"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-brandInk text-base mb-1">Максимум практики</h3>
+            <p class="text-sm text-brandInk/75 leading-relaxed">Отработка покрытий своими руками с разбором всех этапов.</p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-12 h-12 rounded-[6px] bg-brandPurple text-white flex items-center justify-center shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <path d="M3 9h18"></path>
+              <path d="M9 21V9"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-brandInk text-base mb-1">Материалы и инструменты</h3>
+            <p class="text-sm text-brandInk/75 leading-relaxed">Полная работа с профессиональными материалами и инструментами на обучении.</p>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-12 h-12 rounded-[6px] bg-brandOrange text-white flex items-center justify-center shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-brandInk text-base mb-1">Индивидуальная программа</h3>
+            <p class="text-sm text-brandInk/75 leading-relaxed">Возможность собрать программу обучения под интересующие техники.</p>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-12 h-12 rounded-[6px] bg-brandOrange text-white flex items-center justify-center shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-brandInk text-base mb-1">Поддержка после обучения</h3>
+            <p class="text-sm text-brandInk/75 leading-relaxed">Остаёмся на связи и помогаем с рабочими вопросами после курса.</p>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-12 h-12 rounded-[6px] bg-brandPurple text-white flex items-center justify-center shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="5" x2="5" y2="19"></line>
+              <circle cx="6.5" cy="6.5" r="2.5"></circle>
+              <circle cx="17.5" cy="17.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-brandInk text-base mb-1">Персональная скидка 10%</h3>
+            <p class="text-sm text-brandInk/75 leading-relaxed">Скидка на приобретение материалов для учеников школы.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. DIAGONAL SALE RIBBON BANNER ==================== -->
+    <section class="sale-band py-10 sm:py-12 border-y border-brandInk/10 bg-white reveal">
+      <!-- Repeating dark background diagonal text -->
+      <div class="sale-ticker text-3xl sm:text-5xl text-brandInk/10 -rotate-3 -mx-10 mb-2">
+        SALE • ПЕРВЫЕ ПОТОКИ • SALE • ПЕРВЫЕ ПОТОКИ • SALE • ПЕРВЫЕ ПОТОКИ •
+      </div>
+      <div class="sale-ticker text-3xl sm:text-5xl text-brandInk/90 rotate-2 -mx-10">
+        SALE • ПЕРВЫЕ ПОТОКИ • SALE • ПЕРВЫЕ ПОТОКИ • SALE • ПЕРВЫЕ ПОТОКИ •
+      </div>
+
+      <!-- Hanging tilted orange price tag (matching reference) -->
+      <div class="absolute inset-0 flex items-center justify-center px-4 pointer-events-none">
+        <div class="relative bg-brandOrange text-white rounded-xl px-6 py-4 sm:px-8 sm:py-5 shadow-tag -rotate-3 max-w-md w-full flex items-center gap-4 border-2 border-white">
+          <!-- Punched white hole -->
+          <span class="shrink-0 w-6 h-6 rounded-full bg-white shadow-inner ring-4 ring-brandOrangeDark/30"></span>
+          <div class="text-left">
+            <div class="text-xs sm:text-sm font-black uppercase tracking-wider text-white/95 mb-0.5">
+              Специальная цена
+            </div>
+            <p class="text-sm sm:text-base font-bold leading-snug">
+              Первые 3 тестовых потока • Всего 9 мест в первых трёх группах!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PROGRAM & PRICING CARDS ==================== -->
+    <section id="courses" class="bg-white px-6 py-16 sm:px-10 md:px-14">
+      <!-- Boxed Editorial Title -->
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight">
+          <span class="inline-block bg-brandPurple text-white px-4 py-1.5 mb-1">Программа</span>
+          <span class="block text-brandInk">и цены обучения</span>
+        </h2>
+      </div>
+
+      <!-- 4 Course Cards Grid: Purple -> Orange -> Purple -> Orange -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
+
+        <!-- CARD 1: Purple — Декоратор с 0 -->
+        <article class="flex flex-col reveal">
+          <div class="bg-brandPurple text-white p-6 sm:p-7 rounded-[4px] flex-1 flex flex-col">
+            <div class="flex justify-center mb-3">
+              <span class="bg-white/20 text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                1 день
+              </span>
+            </div>
+            <h3 class="text-2xl sm:text-[26px] font-black text-center leading-tight mb-3">
+              Декоратор с 0
+            </h3>
+            <p class="text-xs sm:text-sm font-semibold italic text-white/95 text-center mb-4 flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4 text-brandSpark shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 1l2.5 7.5L22 11l-7.5 2.5L12 21l-2.5-7.5L2 11l7.5-2.5z"/>
+              </svg>
+              Что изучим на курсе:
+            </p>
+            <div class="bg-white text-brandInk rounded-2xl p-5 sm:p-6 flex-1 shadow-inner">
+              <ul class="editorial-list space-y-2.5 text-sm font-medium leading-relaxed">
+                <li>Знакомство с профессией и материалами.</li>
+                <li>Инструменты и основы работы.</li>
+                <li>Первые декоративные фактуры.</li>
+                <li>Практика нанесения покрытий.</li>
+                <li>Планшеты для личного портфолио.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Price Area DIRECTLY BELOW colored card -->
+          <div class="pt-5 text-center">
+            <div class="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
+              <span class="text-3xl sm:text-4xl font-black text-brandInk tracking-tight">10 000 ₽</span>
+              <span class="text-lg font-bold text-brandInk/45 line-through">15 000 ₽</span>
+              <span class="text-[11px] font-extrabold uppercase bg-brandSoft text-brandPurple px-2.5 py-0.5 rounded-full">
+                Выгода 5 000 ₽
+              </span>
+            </div>
+            <p class="text-xs font-semibold text-brandInk/65 mt-1.5 mb-4">
+              *спеццена на первые 3 потока
+            </p>
+            <button type="button"
+                    data-open-modal="Декоратор с 0 — 10 000 ₽"
+                    class="btn-sharp w-full bg-brandPurple hover:bg-brandPurpleDark text-white font-extrabold uppercase tracking-wider text-sm py-4 rounded-[4px] shadow-md">
+              Записаться на курс
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 2: Orange — Мастер-декоратор -->
+        <article class="flex flex-col card-orange reveal">
+          <div class="bg-brandOrange text-white p-6 sm:p-7 rounded-[4px] flex-1 flex flex-col">
+            <div class="flex justify-center mb-3">
+              <span class="bg-white/25 text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                3 дня
+              </span>
+            </div>
+            <h3 class="text-2xl sm:text-[26px] font-black text-center leading-tight mb-3">
+              Мастер-декоратор
+            </h3>
+            <p class="text-xs sm:text-sm font-semibold italic text-white/95 text-center mb-4 flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 1l2.5 7.5L22 11l-7.5 2.5L12 21l-2.5-7.5L2 11l7.5-2.5z"/>
+              </svg>
+              Всё из базового курса, плюс:
+            </p>
+            <div class="bg-white text-brandInk rounded-2xl p-5 sm:p-6 flex-1 shadow-inner">
+              <ul class="editorial-list space-y-2.5 text-sm font-medium leading-relaxed">
+                <li>Имитация натурального камня.</li>
+                <li>Фактурные и тонкослойные дизайны.</li>
+                <li>Различные варианты фактуры «Карта мира».</li>
+                <li>Работа с цветом, рельефом и рисунком.</li>
+                <li>Отработка техник на планшетах и вертикальных поверхностях.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Price Area -->
+          <div class="pt-5 text-center">
+            <div class="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
+              <span class="text-3xl sm:text-4xl font-black text-brandInk tracking-tight">29 000 ₽</span>
+              <span class="text-lg font-bold text-brandInk/45 line-through">39 000 ₽</span>
+              <span class="text-[11px] font-extrabold uppercase bg-orange-50 text-brandOrangeDark px-2.5 py-0.5 rounded-full">
+                Выгода 10 000 ₽
+              </span>
+            </div>
+            <p class="text-xs font-semibold text-brandInk/65 mt-1.5 mb-4">
+              *спеццена на первые 3 потока
+            </p>
+            <button type="button"
+                    data-open-modal="Мастер-декоратор — 29 000 ₽"
+                    class="btn-sharp w-full bg-brandOrange hover:bg-brandOrangeDark text-white font-extrabold uppercase tracking-wider text-sm py-4 rounded-[4px] shadow-md">
+              Записаться на курс
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 3: Purple — Декоратор PRO -->
+        <article class="flex flex-col reveal">
+          <div class="bg-brandPurple text-white p-6 sm:p-7 rounded-[4px] flex-1 flex flex-col">
+            <div class="flex justify-center mb-3">
+              <span class="bg-white/20 text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                6 дней
+              </span>
+            </div>
+            <h3 class="text-2xl sm:text-[26px] font-black text-center leading-tight mb-3">
+              Декоратор PRO
+            </h3>
+            <p class="text-xs sm:text-sm font-semibold italic text-white/95 text-center mb-4">
+              Расширенная программа для тех, кто хочет глубже освоить профессию и сразу выйти на объекты:
+            </p>
+            <div class="bg-white text-brandInk rounded-2xl p-5 sm:p-6 flex-1 shadow-inner">
+              <ul class="editorial-list space-y-2.5 text-sm font-medium leading-relaxed">
+                <li>Венецианские техники.</li>
+                <li>Авторские декоративные покрытия.</li>
+                <li>Сложные фактуры и сочетания.</li>
+                <li>Декор мебели и объемные картины.</li>
+                <li>Практика на реальном объекте по согласованию.</li>
+                <li>Разбор рабочих нюансов и ошибок.</li>
+                <li>Поддержка после обучения.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Price Area -->
+          <div class="pt-5 text-center">
+            <div class="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
+              <span class="text-3xl sm:text-4xl font-black text-brandInk tracking-tight">55 000 ₽</span>
+              <span class="text-lg font-bold text-brandInk/45 line-through">75 000 ₽</span>
+              <span class="text-[11px] font-extrabold uppercase bg-brandSoft text-brandPurple px-2.5 py-0.5 rounded-full">
+                Выгода 20 000 ₽
+              </span>
+            </div>
+            <p class="text-xs font-semibold text-brandInk/65 mt-1.5 mb-4">
+              *спеццена на первые 3 потока
+            </p>
+            <button type="button"
+                    data-open-modal="Декоратор PRO — 55 000 ₽"
+                    class="btn-sharp w-full bg-brandPurple hover:bg-brandPurpleDark text-white font-extrabold uppercase tracking-wider text-sm py-4 rounded-[4px] shadow-md">
+              Записаться на курс
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 4: Orange — Подготовка стен -->
+        <article class="flex flex-col card-orange reveal">
+          <div class="bg-brandOrange text-white p-6 sm:p-7 rounded-[4px] flex-1 flex flex-col">
+            <div class="flex justify-center mb-3">
+              <span class="bg-white/25 text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                1–2 дня
+              </span>
+            </div>
+            <h3 class="text-2xl sm:text-[26px] font-black text-center leading-tight mb-3">
+              Подготовка стен
+            </h3>
+            <p class="text-xs sm:text-sm font-semibold italic text-white/95 text-center mb-4 flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 1l2.5 7.5L22 11l-7.5 2.5L12 21l-2.5-7.5L2 11l7.5-2.5z"/>
+              </svg>
+              Отдельное направление:
+            </p>
+            <div class="bg-white text-brandInk rounded-2xl p-5 sm:p-6 flex-1 shadow-inner">
+              <ul class="editorial-list space-y-2.5 text-sm font-medium leading-relaxed">
+                <li>Подготовка стен под декоративные покрытия.</li>
+                <li>Формат: мини-группа 2–4 человека, много практики.</li>
+                <li>Работа с материалами и инструментами.</li>
+                <li>Можно пройти отдельно или добавить к выбранному курсу.</li>
+                <li>Поддержка после обучения и персональная скидка 10% на материалы.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Price Area -->
+          <div class="pt-5 text-center">
+            <div class="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
+              <span class="text-3xl sm:text-4xl font-black text-brandInk tracking-tight">9 000 ₽</span>
+              <span class="text-lg font-bold text-brandInk/45 line-through">12 000 ₽</span>
+              <span class="text-[11px] font-extrabold uppercase bg-orange-50 text-brandOrangeDark px-2.5 py-0.5 rounded-full">
+                Выгода 3 000 ₽
+              </span>
+            </div>
+            <p class="text-xs font-semibold text-brandInk/65 mt-1.5 mb-4">
+              *спеццена на первые 3 потока
+            </p>
+            <button type="button"
+                    data-open-modal="Подготовка стен — 9 000 ₽"
+                    class="btn-sharp w-full bg-brandOrange hover:bg-brandOrangeDark text-white font-extrabold uppercase tracking-wider text-sm py-4 rounded-[4px] shadow-md">
+              Записаться на курс
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Custom Individual Program Callout Strip -->
+      <div class="mt-12 bg-brandSoft border-2 border-brandPurple/25 rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 reveal">
+        <p class="text-sm sm:text-base font-semibold text-brandInk text-center sm:text-left">
+          Можно собрать индивидуальную программу из интересующих техник — напишите, чтобы обсудить формат и даты.
+        </p>
+        <button type="button"
+                data-open-modal="Индивидуальная программа"
+                class="btn-sharp shrink-0 bg-brandPurple hover:bg-brandPurpleDark text-white font-extrabold uppercase tracking-wider text-xs sm:text-sm px-6 py-3.5 rounded-[4px]">
+          Обсудить программу
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 7. FINAL CLOSING CALLOUT & FOOTER ==================== -->
+    <footer id="contacts" class="bg-brandPurple text-white px-6 pt-14 pb-10 sm:px-10 md:px-14">
+      <div class="max-w-2xl mx-auto text-center reveal">
+        <h2 class="text-xl sm:text-2xl md:text-[28px] font-black leading-snug mb-6">
+          Если давно хотела попробовать себя в декоративных покрытиях или вывести свои навыки на новый уровень — сейчас самое время!
+        </h2>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+          <span class="bg-white/15 border border-white/25 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full">
+            📍 Екатеринбург
+          </span>
+          <span class="bg-white/15 border border-white/25 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full">
+            👥 Всего 9 мест в первых трёх группах
+          </span>
+        </div>
+
+        <button type="button"
+                data-open-modal="Общая заявка на обучение"
+                class="btn-sharp bg-brandOrange hover:bg-brandOrangeDark text-white font-extrabold uppercase tracking-wider text-sm sm:text-base px-10 py-4 rounded-[4px] shadow-lg mb-10">
+          Забронировать место
+        </button>
+
+        <!-- Clean editable messenger placeholders -->
+        <div class="border-t border-white/20 pt-8 flex flex-col items-center gap-4">
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="#contacts"
+               data-social-note="Telegram"
+               class="bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-[4px] transition-colors">
+              Telegram
+            </a>
+            <a href="#contacts"
+               data-social-note="WhatsApp"
+               class="bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-[4px] transition-colors">
+              WhatsApp
+            </a>
+            <a href="#contacts"
+               data-social-note="ВКонтакте"
+               class="bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-[4px] transition-colors">
+              ВКонтакте
+            </a>
+          </div>
+          <p id="social-toast" class="text-xs text-white/80 min-h-[1rem]"></p>
+          <p class="text-xs text-white/65">
+            © 2026 Авторская школа декоративных покрытий • Екатеринбург
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== ENROLLMENT MODAL ==================== -->
+  <div id="enroll-modal"
+       class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="modal-title">
+    <!-- Backdrop -->
+    <div id="modal-backdrop" class="modal-backdrop absolute inset-0 bg-brandInk/65 backdrop-blur-xs"></div>
+
+    <!-- Modal Panel -->
+    <div class="modal-panel relative z-10 w-full max-w-md bg-white rounded-xl shadow-2xl overflow-hidden border border-brandPurple/20">
+      <div class="bg-brandPurple text-white px-6 py-4 flex items-center justify-between">
+        <h3 id="modal-title" class="text-lg font-black uppercase tracking-wide">
+          Запись на обучение
+        </h3>
+        <button id="modal-close"
+                type="button"
+                aria-label="Закрыть окно"
+                class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold transition-colors">
+          ×
+        </button>
+      </div>
+
+      <div class="p-6">
+        <!-- Form View -->
+        <form id="enroll-form" class="space-y-4" novalidate>
+          <div>
+            <label for="course-select" class="block text-xs font-extrabold uppercase tracking-wider text-brandInk/75 mb-1.5">
+              Выбранная программа
+            </label>
+            <select id="course-select"
+                    class="w-full border-2 border-brandInk/15 focus:border-brandPurple rounded-[6px] px-3.5 py-2.5 text-sm font-semibold text-brandInk bg-white outline-none transition-colors">
+              <option value="Декоратор с 0 — 10 000 ₽">Декоратор с 0 — 10 000 ₽ (вместо 15 000 ₽)</option>
+              <option value="Мастер-декоратор — 29 000 ₽">Мастер-декоратор — 29 000 ₽ (вместо 39 000 ₽)</option>
+              <option value="Декоратор PRO — 55 000 ₽">Декоратор PRO — 55 000 ₽ (вместо 75 000 ₽)</option>
+              <option value="Подготовка стен — 9 000 ₽">Подготовка стен — 9 000 ₽ (вместо 12 000 ₽)</option>
+              <option value="Индивидуальная программа">Индивидуальная программа</option>
+              <option value="Общая заявка на обучение">Пока не выбрала — нужна консультация</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="user-name" class="block text-xs font-extrabold uppercase tracking-wider text-brandInk/75 mb-1.5">
+              Ваше имя *
+            </label>
+            <input id="user-name"
+                   type="text"
+                   placeholder="Например, Анна"
+                   class="w-full border-2 border-brandInk/15 focus:border-brandPurple rounded-[6px] px-3.5 py-2.5 text-sm font-medium text-brandInk outline-none transition-colors" />
+          </div>
+
+          <div>
+            <label for="user-contact" class="block text-xs font-extrabold uppercase tracking-wider text-brandInk/75 mb-1.5">
+              Телефон или Telegram / WhatsApp *
+            </label>
+            <input id="user-contact"
+                   type="text"
+                   placeholder="+7 (900) 000-00-00 или @username"
+                   class="w-full border-2 border-brandInk/15 focus:border-brandPurple rounded-[6px] px-3.5 py-2.5 text-sm font-medium text-brandInk outline-none transition-colors" />
+          </div>
+
+          <div>
+            <label for="user-comment" class="block text-xs font-extrabold uppercase tracking-wider text-brandInk/75 mb-1.5">
+              Комментарий (необязательно)
+            </label>
+            <textarea id="user-comment"
+                      rows="2"
+                      placeholder="Удобные даты или вопрос по программе"
+                      class="w-full border-2 border-brandInk/15 focus:border-brandPurple rounded-[6px] px-3.5 py-2 text-sm font-medium text-brandInk outline-none transition-colors resize-none"></textarea>
+          </div>
+
+          <p id="form-error" class="hidden text-xs font-bold text-red-600 bg-red-50 px-3 py-2 rounded-[6px]"></p>
+
+          <button type="submit"
+                  class="btn-sharp w-full bg-brandOrange hover:bg-brandOrangeDark text-white font-extrabold uppercase tracking-wider text-sm py-3.5 rounded-[4px] shadow-md">
+            Отправить заявку
+          </button>
+          <p class="text-[11px] text-center text-brandInk/55">
+            Специальная цена действует на первые 3 тестовых потока (всего 9 мест).
+          </p>
+        </form>
+
+        <!-- Success View -->
+        <div id="enroll-success" class="hidden text-center py-4 space-y-3">
+          <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-black">
+            ✓
+          </div>
+          <h4 class="text-xl font-black text-brandInk">Заявка сформирована!</h4>
+          <p class="text-sm text-brandInk/80 leading-relaxed">
+            Спасибо, <span id="success-name" class="font-bold"></span>! Вы выбрали:
+            <span id="success-course" class="block font-extrabold text-brandPurple mt-1"></span>
+          </p>
+          <p class="text-xs text-brandInk/55 bg-brandSoft p-3 rounded-lg">
+            Демо-режим: форма пока не отправляет данные на сервер. Подключите ваш Telegram-бот, CRM или ссылку на WhatsApp, чтобы получать заявки мгновенно.
+          </p>
+          <button id="success-close"
+                  type="button"
+                  class="btn-sharp mt-2 bg-brandPurple hover:bg-brandPurpleDark text-white font-extrabold uppercase tracking-wider text-xs px-8 py-3 rounded-[4px]">
+            Закрыть
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVITY SCRIPT ==================== -->
+  <script>
+    (function () {
+      const modal = document.getElementById('enroll-modal');
+      const backdrop = document.getElementById('modal-backdrop');
+      const closeBtn = document.getElementById('modal-close');
+      const successCloseBtn = document.getElementById('success-close');
+      const courseSelect = document.getElementById('course-select');
+      const form = document.getElementById('enroll-form');
+      const successView = document.getElementById('enroll-success');
+      const errorBox = document.getElementById('form-error');
+
+      function openModal(courseValue) {
+        form.classList.remove('hidden');
+        successView.classList.add('hidden');
+        errorBox.classList.add('hidden');
+        if (courseValue) {
+          courseSelect.value = courseValue;
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      // Attach click handlers to all open-modal triggers
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openModal(btn.getAttribute('data-open-modal'));
+        });
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      backdrop.addEventListener('click', closeModal);
+      successCloseBtn.addEventListener('click', closeModal);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      // Form validation & demo confirmation
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('user-name').value.trim();
+        const contact = document.getElementById('user-contact').value.trim();
+
+        if (!name) {
+          errorBox.textContent = 'Пожалуйста, укажите ваше имя.';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        if (!contact) {
+          errorBox.textContent = 'Пожалуйста, укажите телефон, Telegram или WhatsApp для связи.';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+
+        errorBox.classList.add('hidden');
+        document.getElementById('success-name').textContent = name;
+        document.getElementById('success-course').textContent = courseSelect.value;
+
+        form.classList.add('hidden');
+        successView.classList.remove('hidden');
+        form.reset();
+      });
+
+      // Placeholder messenger note
+      const socialToast = document.getElementById('social-toast');
+      document.querySelectorAll('[data-social-note]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const name = link.getAttribute('data-social-note');
+          socialToast.textContent = `Здесь можно указать вашу прямую ссылку на ${name}.`;
+        });
+      });
+
+      // Subtle scroll-reveal animation
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
