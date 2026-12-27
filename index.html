@@ -524,7 +524,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 16%;
+      object-position: center top;
     }
 
     .fallback-svg {
@@ -613,11 +613,11 @@
     }
 
     .master-crop-frame img {
-      width: 200%;
+      width: 190%;
       max-width: none;
       height: 100%;
       object-fit: cover;
-      object-position: left top;
+      object-position: left center;
     }
 
     .hand-note {
@@ -1059,7 +1059,7 @@
 
     .course-media {
       width: 100%;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 4 / 3;
       border-radius: 12px;
       overflow: hidden;
       margin-bottom: 16px;
@@ -1071,7 +1071,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center;
     }
 
     .paper-lead {
@@ -1184,7 +1184,7 @@
       background: var(--white);
       border: 2px solid var(--orange);
       border-radius: var(--radius-lg);
-      padding: clamp(22px, 3.5vw, 36px);
+      padding: clamp(20px, 3vw, 32px);
       box-shadow: var(--shadow-md);
       display: grid;
       grid-template-columns: 1fr;
@@ -1194,13 +1194,36 @@
 
     @media (min-width: 768px) {
       .separate-module {
-        grid-template-columns: 1.45fr 0.85fr;
-        gap: 36px;
+        grid-template-columns: 42% 1fr;
+        gap: 32px;
       }
+    }
+
+    .separate-media {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--orange-soft);
+      border: 2px solid rgba(226, 129, 70, 0.25);
+    }
+
+    .separate-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .separate-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     .separate-badge {
       display: inline-block;
+      align-self: flex-start;
       background: var(--orange-soft);
       color: var(--orange-dark);
       border: 1px solid rgba(226, 129, 70, 0.4);
@@ -1211,33 +1234,53 @@
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 12px;
     }
 
-    .separate-left h3 {
+    .separate-content h3 {
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(20px, 2.4vw, 26px);
+      font-size: clamp(20px, 2.3vw, 25px);
       font-weight: 900;
       color: var(--ink);
       line-height: 1.25;
-      margin-bottom: 10px;
+      margin: 0;
     }
 
-    .separate-left p {
-      margin: 0;
-      font-size: 14.5px;
+    .separate-paper {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
       color: var(--ink-muted);
       line-height: 1.6;
     }
 
-    .separate-right {
-      background: var(--bg-page);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      text-align: center;
+    .separate-bottom {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 560px) {
+      .separate-bottom {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .separate-price-box {
+      text-align: center;
+    }
+
+    @media (min-width: 560px) {
+      .separate-price-box {
+        text-align: left;
+      }
+      .separate-price-box .price-row {
+        justify-content: flex-start;
+      }
     }
 
     /* ==================== 8. FINAL CTA & FOOTER ==================== */
@@ -1516,10 +1559,9 @@
         </a>
 
         <nav class="nav-desktop" aria-label="Основная навигация">
-          <a href="#about">О мастере</a>
+          <a href="#about">О школе</a>
           <a href="#format">Формат</a>
-          <a href="#programs">Программы</a>
-          <a href="#programs">Цены</a>
+          <a href="#programs">Программы и цены</a>
         </nav>
 
         <div class="header-actions">
@@ -1537,8 +1579,8 @@
       <!-- Мобильное выпадающее меню -->
       <div class="mobile-drawer" id="mobileDrawer">
         <nav aria-label="Мобильная навигация">
-          <a href="#about" onclick="closeMobileMenu()">О мастере</a>
-          <a href="#format" onclick="closeMobileMenu()">Формат обучения</a>
+          <a href="#about" onclick="closeMobileMenu()">О школе</a>
+          <a href="#format" onclick="closeMobileMenu()">Формат</a>
           <a href="#programs" onclick="closeMobileMenu()">Программы и цены</a>
         </nav>
         <button type="button" class="btn btn-orange btn-full" onclick="closeMobileMenu(); openModal('');">
@@ -1556,21 +1598,21 @@
 
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="hero-badge">📍 Екатеринбург • Набор открыт</div>
-          <h1 class="hero-title">Авторская школа декоративных покрытий</h1>
+          <div class="hero-badge">📍 Екатеринбург • Всего 9 мест в первых 3 группах</div>
+          <h1 class="hero-title">Открываю набор в авторскую школу декоративных покрытий</h1>
           <p class="hero-lead">
             Хочешь освоить профессию декоратора или расширить свои навыки и научиться создавать красивые современные покрытия? Приглашаю на практическое обучение в Екатеринбурге!
           </p>
 
           <div class="hero-actions">
-            <button type="button" class="btn btn-orange" onclick="openModal('')">Записаться на поток</button>
-            <a href="#programs" class="btn btn-outline-white">Смотреть программы</a>
+            <a href="#programs" class="btn btn-orange">Выбрать программу</a>
+            <button type="button" class="btn btn-outline-white" onclick="openModal('')">Записаться на поток</button>
           </div>
 
           <div class="hero-mini-stats">
-            <span class="hero-mini-pill">Мини-группы 2–4 чел.</span>
-            <span class="hero-mini-pill">Скидка 10% на материалы</span>
             <span class="hero-mini-pill">Практика с 1-го дня</span>
+            <span class="hero-mini-pill">Группы 2–4 человека</span>
+            <span class="hero-mini-pill">Скидка 10% на материалы</span>
           </div>
         </div>
 
@@ -1654,6 +1696,8 @@
 
             <p class="about-bio-text">
               <strong>Я — мастер-практик</strong>, работаю с декоративной штукатуркой, фактурными покрытиями и микроцементом. На обучении поделюсь своим опытом, покажу рабочие техники и помогу разобраться в материалах и инструментах.
+              <br /><br />
+              Это первые тестовые группы: хочу не просто провести обучение, а создать сильную авторскую программу на основе практики и обратной связи учеников.
             </p>
 
             <div class="metrics-strip">
@@ -1805,43 +1849,32 @@
       <div class="hangtag">
         <span class="hangtag-hole" aria-hidden="true"></span>
         <p>
-          Это первые тестовые группы: создаём сильную авторскую программу на основе практики и обратной связи учеников. Выгода до 20 000 ₽!
+          Специальная цена на первые 3 потока • Всего 9 мест в группах • Выгода до 20 000 ₽
         </p>
       </div>
     </section>
 
     <!-- ==================== 7. PROGRAMS & PRICING ==================== -->
-    <section id="programs" class="programs-section reveal">
-      <div class="container">
-        <div class="section-head">
-          <h2>
-            <span class="heading-pill">Программа обучения</span><br />
-            и цены первых потоков
-          </h2>
-          <p>Выберите подходящий уровень — от первого знакомства с материалами до выхода на реальные объекты.</p>
-        </div>
-
-        <div class="courses-grid">
-          <!-- КУРС 1: ДЕКОРАТОР С 0 -->
+          <!-- КУРС 1: ДЕКОРАТОР С НУЛЯ -->
           <article class="course-card">
             <div class="course-body purple">
               <div class="course-top-meta">
                 <span class="duration-pill">1 день</span>
               </div>
-              <h3 class="course-title">Декоратор с 0</h3>
+              <h3 class="course-title">Декоратор с нуля</h3>
 
               <div class="course-media">
                 <img
                   src="course1.jpg"
-                  alt="Курс Декоратор с 0"
+                  alt="Курс Декоратор с нуля"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                 />
-                <svg class="fallback-svg" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <rect width="400" height="250" fill="#775BC0" />
-                  <path d="M0 190 Q120 140 240 185 T400 165 L400 250 L0 250 Z" fill="#4D348C" opacity="0.55" />
-                  <rect x="135" y="52" width="130" height="140" rx="10" fill="#FFFFFF" opacity="0.92" />
-                  <path d="M152 95 Q185 75 212 105 T250 95" fill="none" stroke="#E28146" stroke-width="7" stroke-linecap="round" />
-                  <path d="M152 135 Q195 115 245 140" fill="none" stroke="#6145A6" stroke-width="6" stroke-linecap="round" opacity="0.6" />
+                <svg class="fallback-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="400" height="300" fill="#775BC0" />
+                  <path d="M0 225 Q120 175 240 220 T400 200 L400 300 L0 300 Z" fill="#4D348C" opacity="0.55" />
+                  <rect x="135" y="68" width="130" height="156" rx="10" fill="#FFFFFF" opacity="0.92" />
+                  <path d="M152 115 Q185 95 212 125 T250 115" fill="none" stroke="#E28146" stroke-width="7" stroke-linecap="round" />
+                  <path d="M152 160 Q195 140 245 165" fill="none" stroke="#6145A6" stroke-width="6" stroke-linecap="round" opacity="0.6" />
                 </svg>
               </div>
 
@@ -1862,8 +1895,8 @@
                 <span class="price-old">15 000 ₽</span>
                 <span class="price-save">-5 000 ₽</span>
               </div>
-              <p class="price-note">Спеццена действует только на первые 3 потока</p>
-              <button type="button" class="btn btn-purple btn-full" onclick="openModal('Декоратор с 0 — 10 000 ₽')">
+              <p class="price-note">Спеццена на первые 3 потока</p>
+              <button type="button" class="btn btn-purple btn-full" onclick="openModal('Декоратор с нуля — 10 000 ₽')">
                 Записаться на курс
               </button>
             </div>
@@ -1883,10 +1916,10 @@
                   alt="Курс Мастер-декоратор"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                 />
-                <svg class="fallback-svg" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <rect width="400" height="250" fill="#EA9561" />
-                  <path d="M0 175 Q140 120 260 175 T400 150 L400 250 L0 250 Z" fill="#CC6D33" opacity="0.55" />
-                  <path d="M90 85 C120 65 170 72 195 95 C225 120 280 95 315 115 C300 155 245 165 205 148 C155 130 115 150 85 125 Z" fill="#FFFFFF" opacity="0.88" />
+                <svg class="fallback-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="400" height="300" fill="#EA9561" />
+                  <path d="M0 215 Q140 160 260 215 T400 190 L400 300 L0 300 Z" fill="#CC6D33" opacity="0.55" />
+                  <path d="M90 105 C120 85 170 92 195 115 C225 140 280 115 315 135 C300 175 245 185 205 168 C155 150 115 170 85 145 Z" fill="#FFFFFF" opacity="0.88" />
                 </svg>
               </div>
 
@@ -1909,7 +1942,7 @@
                 <span class="price-old">39 000 ₽</span>
                 <span class="price-save">-10 000 ₽</span>
               </div>
-              <p class="price-note">Спеццена действует только на первые 3 потока</p>
+              <p class="price-note">Спеццена на первые 3 потока</p>
               <button type="button" class="btn btn-orange btn-full" onclick="openModal('Мастер-декоратор — 29 000 ₽')">
                 Записаться на курс
               </button>
@@ -1921,7 +1954,7 @@
             <div class="course-body purple">
               <div class="course-top-meta">
                 <span class="duration-pill">6 дней</span>
-                <span class="hit-badge">Хит / PRO</span>
+                <span class="hit-badge">Хит / Полная программа</span>
               </div>
               <h3 class="course-title">Декоратор PRO</h3>
 
@@ -1931,11 +1964,11 @@
                   alt="Курс Декоратор PRO"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                 />
-                <svg class="fallback-svg" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <rect width="400" height="250" fill="#523694" />
-                  <circle cx="315" cy="58" r="72" fill="#E28146" opacity="0.35" />
-                  <rect x="75" y="48" width="250" height="146" rx="12" fill="#FFFFFF" opacity="0.14" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.4" />
-                  <path d="M110 145 C140 90 190 150 225 100 C255 60 285 125 295 110" fill="none" stroke="#E28146" stroke-width="8" stroke-linecap="round" />
+                <svg class="fallback-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="400" height="300" fill="#523694" />
+                  <circle cx="315" cy="72" r="76" fill="#E28146" opacity="0.35" />
+                  <rect x="75" y="64" width="250" height="168" rx="12" fill="#FFFFFF" opacity="0.14" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.4" />
+                  <path d="M110 175 C140 120 190 180 225 130 C255 90 285 155 295 140" fill="none" stroke="#E28146" stroke-width="8" stroke-linecap="round" />
                 </svg>
               </div>
 
@@ -1962,7 +1995,7 @@
                 <span class="price-old">75 000 ₽</span>
                 <span class="price-save">-20 000 ₽</span>
               </div>
-              <p class="price-note">Спеццена действует только на первые 3 потока</p>
+              <p class="price-note">Спеццена на первые 3 потока</p>
               <button type="button" class="btn btn-purple btn-full" onclick="openModal('Декоратор PRO — 55 000 ₽')">
                 Записаться на курс
               </button>
@@ -1972,24 +2005,40 @@
 
         <!-- ОТДЕЛЬНОЕ НАПРАВЛЕНИЕ -->
         <article class="separate-module">
-          <div class="separate-left">
-            <span class="separate-badge">Отдельное направление • 1–2 дня</span>
-            <h3>Подготовка стен под декоративные покрытия</h3>
-            <p>
-              Практический модуль по правильной подготовке основания: выравнивание, грунтование, разбор частых ошибок и подготовка стен под декоративную штукатурку и микроцемент. Также можно собрать индивидуальную программу из нужных вам техник.
-            </p>
+          <div class="separate-media">
+            <img
+              src="course4.jpg"
+              alt="Курс Подготовка стен под декоративные покрытия"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <svg class="fallback-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="400" height="300" fill="#FDF4EE" />
+              <rect x="40" y="36" width="320" height="228" rx="12" fill="#E28146" opacity="0.16" />
+              <path d="M90 190 L210 95 L255 140 L135 235 Z" fill="#6145A6" opacity="0.85" />
+              <rect x="235" y="120" width="70" height="22" rx="6" transform="rotate(42 235 120)" fill="#E28146" />
+              <text x="200" y="282" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" font-weight="700" fill="#CC6D33">course4.jpg</text>
+            </svg>
           </div>
 
-          <div class="separate-right">
-            <div class="price-row">
-              <span class="price-new">9 000 ₽</span>
-              <span class="price-old">12 000 ₽</span>
-              <span class="price-save">-3 000 ₽</span>
+          <div class="separate-content">
+            <span class="separate-badge">Отдельные направления • 1–2 дня</span>
+            <h3>Подготовка стен под декоративные покрытия</h3>
+            <div class="separate-paper">
+              Практический модуль по правильной подготовке основания: выравнивание, армирование, грунтование, работа со шпателем и разбор частых ошибок перед нанесением декоративной штукатурки и микроцемента.
             </div>
-            <p class="price-note">На первые 3 потока</p>
-            <button type="button" class="btn btn-orange btn-full" onclick="openModal('Подготовка стен — 9 000 ₽')">
-              Записаться
-            </button>
+            <div class="separate-bottom">
+              <div class="separate-price-box">
+                <div class="price-row">
+                  <span class="price-new">9 000 ₽</span>
+                  <span class="price-old">12 000 ₽</span>
+                  <span class="price-save">-3 000 ₽</span>
+                </div>
+                <p class="price-note" style="margin-top: 4px;">Спеццена на первые 3 потока</p>
+              </div>
+              <button type="button" class="btn btn-orange" onclick="openModal('Подготовка стен — 9 000 ₽')">
+                Записаться
+              </button>
+            </div>
           </div>
         </article>
       </div>
@@ -2055,7 +2104,7 @@
           <div class="form-group">
             <label for="userCourse">Выберите курс</label>
             <select id="userCourse" class="form-control">
-              <option value="Декоратор с 0 — 10 000 ₽">Декоратор с 0 — 10 000 ₽</option>
+              <option value="Декоратор с нуля — 10 000 ₽">Декоратор с нуля — 10 000 ₽</option>
               <option value="Мастер-декоратор — 29 000 ₽">Мастер-декоратор — 29 000 ₽</option>
               <option value="Декоратор PRO — 55 000 ₽">Декоратор PRO — 55 000 ₽</option>
               <option value="Подготовка стен — 9 000 ₽">Подготовка стен — 9 000 ₽</option>
